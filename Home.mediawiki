@@ -1,0 +1,251 @@
+Welcome to the openvr_headset_ros wiki!
+
+'''''These more extensive installation instructions are currently in-progress, check back later for more info!'''''
+
+__TOC__
+
+= Notes: =
+* Meant to run on a single desktop system under Ubuntu 20.04.3 LTS.
+* Meant to work with ROS noetic (roscpp version 1.15.11) and Gazebo 9 ?? Gazebo 11 ?? (see [https://packages.ubuntu.com/search?suite=all&section=all&arch=any&keywords=gazebo&searchon=sourcenames link])
+
+* This generally supports 
+
+* Prior versions (master branch) have been tested on this hardware setup:
+** AMD Ryzen 7 2700x CPU and AMD RX 5700xt GPU (laptop system)
+*** Graphics driver = "amdgpu", amdgpu-pro has not been tested.
+*** To check your graphics driver run "$lsmod | grep amd" and look for amdgpu or amdgpu-pro.
+
+== Known software configurations that this has worked on: ==
+(most info available under stableVRversions, README.md)
+=== Apr 28 2021: ===
+* Ubuntu Version 20.04.2
+* SteamVR version 1615513459
+* AMD amdgpu version 21.10-1247438
+* Proton 6.3-2
+* Lighthouse 1.0 units + HTC Vive
+=== Aug 19, 2021 ===
+* SteamVR Build ID: 7205650
+=== December 5 2021: ===
+* Ubuntu 20.04.3
+* Steamvr version "linux_v1.14" (App ID 250820, Build ID 5565291)
+* AMD amdgpu version amdgpu-install_21.40.1.40501-1_all.deb
+* Proton 6.3-2
+* Lighthouse 1.0 units + HTC Vive Pro
+
+= Installation Instructions: =
+
+== Install OpenCV: ==
+https://docs.opencv.org/4.5.2/d0/d3d/tutorial_general_install.html
+
+ $ sudo apt install libopencv-dev
+
+== Install OpenGL/GLEW/SDL2: ==
+OpenGL: https://www.opengl.org/ </br>
+GLEW: http://glew.sourceforge.net/ </br>
+SDL: https://www.libsdl.org/ </br>
+
+ $ sudo apt install freeglut3-dev
+ $ sudo apt install libglew-dev
+ $ sudo apt install libsdl2-dev
+
+== Install Steam (for Linux): ==
+
+ $ sudo apt install steam
+
+(this should install from: https://repo.steampowered.com/steam )</br>
+(can also get from: https://cdn.cloudflare.steamstatic.com/client/installer/steam.deb )
+
+then log in to Steam / make and account and install SteamVR, see:
+
+ $ firefox https://store.steampowered.com/app/250820/SteamVR/ &
+
+to download and install from your Firefox browser.
+
+== Install OpenVR: ==
+https://github.com/ValveSoftware/openvr
+
+(...currently using OpenVR SDK 1.16.8, from Feb 24, 2021 ??)
+
+Note: must have SDL2 and GLEW dev packages already installed (see above)!
+
+You can install from source, or from the package manager.
+
+'''''We recommend installing from the package manager, and then from source, so that it (potentially) works better with the newer versions of SteamVR and gives full coverage of the API.'''''
+
+From package manager (see [https://ubuntu.pkgs.org/20.04/ubuntu-multiverse-amd64/libopenvr-dev_1.8.19~ds1-3build1_amd64.deb.html link]):
+
+ $ sudo apt install libopenvr-dev
+
+(this only installs version 1.8.19 to Ubuntu 20.04, back from Nov 5, 2019)</br>
+(to remove, uninstall libopenvr-api1 and libopenvr-dev)
+
+From source:
+ $ cd ~/Downloads
+ $ wget https://github.com/ValveSoftware/openvr/archive/refs/tags/v1.14.15.tar.gz
+ $ tar xzvf v1.14.15.tar.gz
+ $ cd openvr-1.14.15
+ $ mkdir build && cd build
+ $ cmake ..
+ $ make
+ $ sudo make install
+
+(this should install OpenVR API version 1.14.15, from Sept 18, 2020, see [https://github.com/ValveSoftware/openvr/releases link]) </br>
+(this installs: </br>
+/usr/local/lib/libopenvr_api.a </br>  
+/usr/local/include/openvr/openvr_driver.h </br>  
+/usr/local/include/openvr/openvr_capi.h </br>
+/usr/local/include/openvr/openvr.h </br>
+/usr/local/share/pkgconfig/openvr.pc </br>
+)
+
+<!-- From source (newer, currently broken, attempt not recommended...):
+
+ $ cd ~/Downloads
+ $ git clone https://github.com/ValveSoftware/openvr
+ $ cd openvr
+ $ mkdir build && cd build
+ $ cmake ..
+ $ make
+ $ sudo make install
+
+(note that OpenVR version 1.16.8, from Feb 2, 2021, does not want to compile because it has some file/directory location issues with some of the #include's... [https://github.com/ValveSoftware/openvr/issues/1642 link] [https://github.com/ValveSoftware/openvr/issues/1525 link] [https://github.com/ValveSoftware/openvr/issues/1594 link])
+-->
+
+== Install ROS(1) Noetic and Gazebo: ==
+http://wiki.ros.org/noetic/Installation/Ubuntu
+
+ $ sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu $(lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list'
+ $ sudo apt install curl # if you haven't already installed curl
+ $ curl -s https://raw.githubusercontent.com/ros/rosdistro/master/ros.asc | sudo apt-key add -
+ $ sudo apt update
+ $ sudo apt install ros-noetic-desktop-full
+ $ sudo apt install python3-rosdep python3-rosinstall python3-rosinstall-generator python3-wstool build-essential
+ $ sudo rosdep init
+ $ rosdep update
+
+== Set up a catkin workspace: ==
+http://wiki.ros.org/catkin/Tutorials/create_a_workspace
+
+ $ source /opt/ros/noetic/setup.bash
+ $ mkdir -p ~/catkin_ws/src
+ $ cd ~/catkin_ws
+ $ catkin_make
+
+== Install various ROS and Gazebo libraries ==
+
+=== Gazebo: ===
+http://gazebosim.org/tutorials?tut=install_ubuntu
+
+ $ sudo sh -c 'echo "deb http://packages.osrfoundation.org/gazebo/ubuntu-stable `lsb_release -cs` main" > /etc/apt/sources.list.d/gazebo-stable.list'
+ $ wget https://packages.osrfoundation.org/gazebo.key -O - | sudo apt-key add -
+ $ sudo apt update
+ $ sudo apt-get install gazebo11
+ $ sudo apt-get install libgazebo11-dev
+
+=== Turtlebot 3: ===
+
+ $ sudo apt install ros-noetic-turtlebot3-simulations
+
+<!--
+From source:
+ $ cd ~/catkin_ws/src
+ $ git clone -b noetic-devel https://github.com/ROBOTIS-GIT/turtlebot3_simulations.git
+ $ cd ~/catkin_ws && catkin_make
+-->
+
+=== Install Hector Quadrotor: ===
+
+==== Install Qt5: ====
+
+ $ sudo apt-get install qt5-default
+
+==== Update hector_quadrotor and install system-wide: ====
+
+Install geographic_info:
+
+ $ sudo apt install ros-noetic-geographic-info
+
+<!--
+Install geographic_info into catkin_ws_2:
+
+ $ mkdir -p ~/catkin_ws_2/src
+ $ cd ~/catkin_ws_2/src
+ $ git clone https://github.com/ros-geographic-info/geographic_info
+ $ cd ~/catkin_ws_2
+ $ source devel/setup.bash
+ $ catkin_make
+-->
+
+Clone and make hector_quadrotor inside catkin_ws workspace:
+
+ $ cd ~/catkin_ws/src
+ $ git clone https://github.com/RAFALAMAO/hector-quadrotor-noetic
+ $ cd ..
+ $ source /opt/ros/noetic/setup.bash
+ $ source devel/setup.bash
+ $ catkin_make
+
+(see [https://answers.ros.org/question/369146/how-to-install-hector_quadrotor-on-ubuntu-2004-using-ros-noetic/ link])
+
+<!--
+ $ sudo apt install ros-noetic-joystick-drivers ros-noetic-teleop-twist-keyboard
+ $ source /opt/ros/noetic/setup.bash
+ $ cd ~/catkin_ws
+ $ source devel/setup.bash
+ $ cd ~/catkin_ws/src
+ $ git clone https://github.com/AS4SR/hector_quadrotor
+
+You can try running catkin_make at this point, but I had to make the following changes to obselete code to get it to run:
+
+-Remove "signals" from line 10 of of ~/catkin_ws/src/hector_slam/hector_mapping/CMakeLists.txt (signals is deprecated and what it provided #has been rolled into elsewhere)
+
+-In ~/catkin_ws/src/hector_slam/hector_geotiff/CMakeLists.txt -delete line 27 -in line 88 replace "${QT_LIBRARIES}" with Qt5::Widgets (the name here changed during a version switch)
+
+-On ~/catkin_ws/src/hector_slam/hector_geotiff/include/hector_geotiff/geotiff_writer.h -Changed line 40 from "QtGui" to "QtWidgets" (change in Qt's naming system) -Had to make this same change to line 34 of ~/catkin_ws/src/hector_slam/hector_geotiff/src/geotiff_writer/geotiff_writer.cpp -As well as to line 37 of "geotiff_saver.cpp" and line 43 of "geotiff_node.cpp" in hector_slam/hector_geotiff
+
+After these changes you should be able to run
+
+ $ cd ~/catkin_ws && catkin_make
+
+If you can't... Well you might have to figure that out on your own. This is running with Qt version 5.12.8 and should definitely be run with Qt5.
+-->
+
+This is running with Qt version 5.12.8 and should definitely be run with Qt5.
+
+== Install openvr_headset_ros: ==
+
+ $ cd ~/catkin_ws/src
+ $ git clone https://github.com/ConradKent/openvr_headset_ros
+ $ cd ..
+ $ source /opt/ros/noetic/setup.bash
+ $ source devel/setup.bash
+ $ catkin_make
+
+= Graphics card requirements: =
+
+It is strongly recommended that you install the latest version of your video card drivers, and keep them up to date at all times.
+
+Note that, as per https://github.com/ValveSoftware/SteamVR-for-Linux/blob/master/README.md , that the latest Vulkan drivers need to be installed for SteamVR to function properly.
+* NVidia cards may need to be the most up to date ppa driver. (These have Vulkan folded into them already?)
+* AMD drivers may need to have the mesa support (for vulkan drivers) installed under Ubuntu 20.04 to function correctly.
+ * $ sudo apt install mesa-vulkan-drivers mesa-vulkan-drivers:i386
+
+= Testing and debugging: =
+
+== COMING SOON! ==
+Coming soon!
+
+
+
+
+
+
+= Additional random / potentially useful references: =
+* http://www.codebind.com/linux-tutorials/how-to-install-opengl-on-ubuntu-20-04-linux/?utm_source=rss&utm_medium=rss&utm_campaign=how-to-install-opengl-on-ubuntu-20-04-linux
+* https://www.addictivetips.com/ubuntu-linux-tips/steam-vr-on-linux/
+* https://github.com/ankurhanda/HTC-Vive-Setup-Ubuntu
+* https://github.com/ValveSoftware/SteamVR-for-Linux/blob/master/README.md
+* https://github.com/ValveSoftware/openvr/wiki/API-Documentation
+* https://github.com/ValveSoftware/openvr/blob/master/src/README
+
+--eof--
