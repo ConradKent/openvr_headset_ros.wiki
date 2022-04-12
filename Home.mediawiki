@@ -133,7 +133,7 @@ http://wiki.ros.org/catkin/Tutorials/create_a_workspace
 
 == Install various ROS and Gazebo libraries ==
 
-=== Gazebo: ===
+=== Install Gazebo: ===
 http://gazebosim.org/tutorials?tut=install_ubuntu
 
  $ sudo sh -c 'echo "deb http://packages.osrfoundation.org/gazebo/ubuntu-stable `lsb_release -cs` main" > /etc/apt/sources.list.d/gazebo-stable.list'
@@ -142,7 +142,7 @@ http://gazebosim.org/tutorials?tut=install_ubuntu
  $ sudo apt-get install gazebo11
  $ sudo apt-get install libgazebo11-dev
 
-=== Turtlebot 3: ===
+=== Install Turtlebot 3: ===
 
  $ sudo apt install ros-noetic-turtlebot3-simulations
 
@@ -229,6 +229,38 @@ Note that, as per https://github.com/ValveSoftware/SteamVR-for-Linux/blob/master
 * NVidia cards may need to be the most up to date ppa driver. (These have Vulkan folded into them already?)
 * AMD drivers may need to have the mesa support (for vulkan drivers) installed under Ubuntu 20.04 to function correctly.
  * $ sudo apt install mesa-vulkan-drivers mesa-vulkan-drivers:i386
+
+== Other things installed that may or may not help vs. hurt to have... ==
+
+=== Install ROS2: ===
+https://docs.ros.org/en/rolling/Installation/Ubuntu-Install-Debians.html<br/>
+https://github.com/ros-infrastructure/rep/blob/master/rep-2000.rst
+
+ $ locale
+
+NOTE: the output from this is something you should check against the rolling page above
+
+ $ sudo apt install software-properties-common
+ $ sudo add-apt-repository universe
+<!--
+ $ sudo apt update
+ $ sudo apt install curl gnupg2 lsb-release
+ $ curl -s https://raw.githubusercontent.com/ros/rosdistro/master/ros.asc | sudo apt-key add -
+ $ sudo sh -c 'echo "deb [arch=$(dpkg --print-architecture)] http://packages.ros.org/ros2/ubuntu $(lsb_release -cs) main" > /etc/apt/sources.list.d/ros2-latest.list'
+-->
+ $ sudo apt update && sudo apt install curl gnupg lsb-release
+ $ sudo curl -sSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.key -o /usr/share/keyrings/ros-archive-keyring.gpg
+ $ echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ros-archive-keyring.gpg] http://packages.ros.org/ros2/ubuntu $(source /etc/os-release && echo $UBUNTU_CODENAME) main" | sudo tee /etc/apt/sources.list.d/ros2.list > /dev/null
+ $ sudo apt update
+ $ sudo apt install ros-rolling-desktop
+ $ sudo apt install ros-rolling-ros-base
+
+=== Installing pip (for python3) and argcomplete: ===
+
+ $ sudo apt install -y python3-pip
+ $ pip3 install -U argcomplete
+
+
 
 = Testing and debugging: =
 
