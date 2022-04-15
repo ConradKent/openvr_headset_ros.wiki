@@ -52,8 +52,11 @@ SDL: https://www.libsdl.org/ </br>
 
  $ sudo apt install steam
 
-(this should install from: https://repo.steampowered.com/steam )</br>
-(can also get from: https://cdn.cloudflare.steamstatic.com/client/installer/steam.deb )
+* this should install from: https://repo.steampowered.com/steam
+* note that installing Steam using <code>sudo apt install</code> should also install several i386 libraries necessary for Steam to run under Linux
+** not installed but "Suggested packages:" for a system with a Nvidia GeForce RTX 2080 Ti graphics card include: "glibc-doc:i386 locales:i386 lm-sensors:i386 libnvidia-gl-390:i386 | libnvidia-gl-435:i386 | libnvidia-gl-440:i386")
+
+(can also get Steam from: https://cdn.cloudflare.steamstatic.com/client/installer/steam.deb )
 
 then log in to Steam / make and account and install SteamVR, see:
 
