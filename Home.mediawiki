@@ -58,11 +58,20 @@ SDL: https://www.libsdl.org/ </br>
 
 (can also get Steam from: https://cdn.cloudflare.steamstatic.com/client/installer/steam.deb )
 
-then log in to Steam / make and account and install SteamVR, see:
+Then run and log in to Steam / make a Steam account if you don't have one already.
+
+Then install SteamVR, via:
 
  $ firefox https://store.steampowered.com/app/250820/SteamVR/ &
 
-and click on "Play Now" on the webpage in Firefox, let the link open in Steam (so that Steam can download and install it to Ubuntu for you). Note that in order to do this, you may need to first (1) let steam update itself, and then (2) create and log into a Steam account before the SteamVR installation dialog and installation process will begin.
+* click on "Play Now" on the webpage in Firefox
+* let Firefox open the link in Steam (so that Steam can download and install it to Ubuntu for you)
+** Note that in order to do this, you may need to first:
+*** (1) let steam update itself, and then
+*** (2) create and log into a Steam account
+*** (3) click through the SteamVR installation dialog so that the installation process will begin, and wait for it to complete
+
+As of Apr 2022, the SteamVR download size is ~1-2GB, and it will take up ~6GB of space on your disk.
 
 == Install OpenVR: ==
 https://github.com/ValveSoftware/openvr
@@ -79,8 +88,14 @@ From package manager (see [https://ubuntu.pkgs.org/20.04/ubuntu-multiverse-amd64
 
  $ sudo apt install libopenvr-dev
 
-(this only installs version 1.8.19 to Ubuntu 20.04, back from Nov 5, 2019)</br>
+(on Ubuntu 20.04.4, this installs version 1.8.19 dated Nov 5, 2019)</br>
 (to remove, uninstall libopenvr-api1 and libopenvr-dev)
+
+Needed by cmake:
+ $ sudo apt install cmake
+
+Helpful to install for this (and ROS &etc. later):
+ $ sudo apt install build-essential
 
 From source:
  $ cd ~/Downloads
@@ -92,7 +107,7 @@ From source:
  $ make
  $ sudo make install
 
-(this should install OpenVR API version 1.14.15, from Sept 18, 2020, see [https://github.com/ValveSoftware/openvr/releases link]) </br>
+(this should install OpenVR API version 1.14.15 dated Sept 18 2020, see [https://github.com/ValveSoftware/openvr/releases link]) </br>
 (this installs: </br>
 /usr/local/lib/libopenvr_api.a </br>  
 /usr/local/include/openvr/openvr_driver.h </br>  
