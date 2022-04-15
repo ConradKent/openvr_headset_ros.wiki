@@ -37,20 +37,20 @@ __TOC__
 == Install OpenCV: ==
 https://docs.opencv.org/4.5.2/d0/d3d/tutorial_general_install.html
 
- $ sudo apt install libopencv-dev
+ sudo apt install libopencv-dev
 
 == Install OpenGL/GLEW/SDL2: ==
 OpenGL: https://www.opengl.org/ </br>
 GLEW: http://glew.sourceforge.net/ </br>
 SDL: https://www.libsdl.org/ </br>
 
- $ sudo apt install freeglut3-dev
- $ sudo apt install libglew-dev
- $ sudo apt install libsdl2-dev
+ sudo apt install freeglut3-dev
+ sudo apt install libglew-dev
+ sudo apt install libsdl2-dev
 
 == Install Steam (for Linux): ==
 
- $ sudo apt install steam
+ sudo apt install steam
 
 * this should install from: https://repo.steampowered.com/steam
 * note that installing Steam using <code>sudo apt install</code> should also install several i386 libraries necessary for Steam to run under Linux
@@ -62,7 +62,7 @@ Then run and log in to Steam / make a Steam account if you don't have one alread
 
 Then install SteamVR, via:
 
- $ firefox https://store.steampowered.com/app/250820/SteamVR/ &
+ firefox https://store.steampowered.com/app/250820/SteamVR/ &
 
 * click on "Play Now" on the webpage in Firefox
 * let Firefox open the link in Steam (so that Steam can download and install it to Ubuntu for you)
@@ -86,26 +86,26 @@ You can install from source, or from the package manager.
 
 From package manager (see [https://ubuntu.pkgs.org/20.04/ubuntu-multiverse-amd64/libopenvr-dev_1.8.19~ds1-3build1_amd64.deb.html link]):
 
- $ sudo apt install libopenvr-dev
+ sudo apt install libopenvr-dev
 
 (on Ubuntu 20.04.4, this installs version 1.8.19 dated Nov 5, 2019)</br>
 (to remove, uninstall libopenvr-api1 and libopenvr-dev)
 
 Needed by cmake:
- $ sudo apt install cmake
+ sudo apt install cmake
 
 Helpful to install for this (and ROS &etc. later):
- $ sudo apt install build-essential
+ sudo apt install build-essential
 
 From source:
- $ cd ~/Downloads
- $ wget https://github.com/ValveSoftware/openvr/archive/refs/tags/v1.14.15.tar.gz
- $ tar xzvf v1.14.15.tar.gz
- $ cd openvr-1.14.15
- $ mkdir build && cd build
- $ cmake ..
- $ make
- $ sudo make install
+ cd ~/Downloads
+ wget https://github.com/ValveSoftware/openvr/archive/refs/tags/v1.14.15.tar.gz
+ tar xzvf v1.14.15.tar.gz
+ cd openvr-1.14.15
+ mkdir build && cd build
+ cmake ..
+ make
+ sudo make install
 
 * This should install OpenVR API version 1.14.15 dated Sept 18 2020, see [https://github.com/ValveSoftware/openvr/releases link])
 * This installs:
@@ -117,100 +117,100 @@ From source:
 
 <!-- From source (newer, currently broken, attempt not recommended...):
 
- $ cd ~/Downloads
- $ git clone https://github.com/ValveSoftware/openvr
- $ cd openvr
- $ mkdir build && cd build
- $ cmake ..
- $ make
- $ sudo make install
+ cd ~/Downloads
+ git clone https://github.com/ValveSoftware/openvr
+ cd openvr
+ mkdir build && cd build
+ cmake ..
+ make
+ sudo make install
 
 (note that OpenVR version 1.16.8, from Feb 2, 2021, does not want to compile because it has some file/directory location issues with some of the #include's... [https://github.com/ValveSoftware/openvr/issues/1642 link] [https://github.com/ValveSoftware/openvr/issues/1525 link] [https://github.com/ValveSoftware/openvr/issues/1594 link])
 -->
 
-== Install ROS(1) Noetic and Gazebo: ==
+== Install ROS(1) Noetic and Gazebo (11): ==
 http://wiki.ros.org/noetic/Installation/Ubuntu
 
- $ sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu $(lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list'
- $ sudo apt install curl # if you haven't already installed curl
- $ curl -s https://raw.githubusercontent.com/ros/rosdistro/master/ros.asc | sudo apt-key add -
- $ sudo apt update
- $ sudo apt install ros-noetic-desktop-full
- $ sudo apt install python3-rosdep python3-rosinstall python3-rosinstall-generator python3-wstool build-essential
- $ sudo rosdep init
- $ rosdep update
+ sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu $(lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list'
+ sudo apt install curl # if you haven't already installed curl
+ curl -s https://raw.githubusercontent.com/ros/rosdistro/master/ros.asc | sudo apt-key add -
+ sudo apt update
+ sudo apt install ros-noetic-desktop-full
+ sudo apt install python3-rosdep python3-rosinstall python3-rosinstall-generator python3-wstool build-essential
+ sudo rosdep init
+ rosdep update
 
 == Set up a catkin workspace: ==
 http://wiki.ros.org/catkin/Tutorials/create_a_workspace
 
- $ source /opt/ros/noetic/setup.bash
- $ mkdir -p ~/catkin_ws/src
- $ cd ~/catkin_ws
- $ catkin_make
+ source /opt/ros/noetic/setup.bash
+ mkdir -p ~/catkin_ws/src
+ cd ~/catkin_ws
+ catkin_make
 
 == Install various ROS and Gazebo libraries ==
 
 === Install Gazebo: ===
 http://gazebosim.org/tutorials?tut=install_ubuntu
 
- $ sudo sh -c 'echo "deb http://packages.osrfoundation.org/gazebo/ubuntu-stable `lsb_release -cs` main" > /etc/apt/sources.list.d/gazebo-stable.list'
- $ wget https://packages.osrfoundation.org/gazebo.key -O - | sudo apt-key add -
- $ sudo apt update
- $ sudo apt-get install gazebo11
- $ sudo apt-get install libgazebo11-dev
+ sudo sh -c 'echo "deb http://packages.osrfoundation.org/gazebo/ubuntu-stable `lsb_release -cs` main" > /etc/apt/sources.list.d/gazebo-stable.list'
+ wget https://packages.osrfoundation.org/gazebo.key -O - | sudo apt-key add -
+ sudo apt update
+ sudo apt-get install gazebo11
+ sudo apt-get install libgazebo11-dev
 
 === Install Turtlebot 3: ===
 
- $ sudo apt install ros-noetic-turtlebot3-simulations
+ sudo apt install ros-noetic-turtlebot3-simulations
 
 <!--
 From source:
- $ cd ~/catkin_ws/src
- $ git clone -b noetic-devel https://github.com/ROBOTIS-GIT/turtlebot3_simulations.git
- $ cd ~/catkin_ws && catkin_make
+ cd ~/catkin_ws/src
+ git clone -b noetic-devel https://github.com/ROBOTIS-GIT/turtlebot3_simulations.git
+ cd ~/catkin_ws && catkin_make
 -->
 
 === Install Hector Quadrotor: ===
 
 ==== Install Qt5: ====
 
- $ sudo apt-get install qt5-default
+ sudo apt-get install qt5-default
 
 ==== Update hector_quadrotor and install system-wide: ====
 
 Install geographic_info:
 
- $ sudo apt install ros-noetic-geographic-info
+ sudo apt install ros-noetic-geographic-info
 
 <!--
 Install geographic_info into catkin_ws_2:
 
- $ mkdir -p ~/catkin_ws_2/src
- $ cd ~/catkin_ws_2/src
- $ git clone https://github.com/ros-geographic-info/geographic_info
- $ cd ~/catkin_ws_2
- $ source devel/setup.bash
- $ catkin_make
+ mkdir -p ~/catkin_ws_2/src
+ cd ~/catkin_ws_2/src
+ git clone https://github.com/ros-geographic-info/geographic_info
+ cd ~/catkin_ws_2
+ source devel/setup.bash
+ catkin_make
 -->
 
 Clone and make hector_quadrotor inside catkin_ws workspace:
 
- $ cd ~/catkin_ws/src
- $ git clone https://github.com/RAFALAMAO/hector-quadrotor-noetic
- $ cd ..
- $ source /opt/ros/noetic/setup.bash
- $ source devel/setup.bash
- $ catkin_make
+ cd ~/catkin_ws/src
+ git clone https://github.com/RAFALAMAO/hector-quadrotor-noetic
+ cd ..
+ source /opt/ros/noetic/setup.bash
+ source devel/setup.bash
+ catkin_make
 
 (see [https://answers.ros.org/question/369146/how-to-install-hector_quadrotor-on-ubuntu-2004-using-ros-noetic/ link])
 
 <!--
- $ sudo apt install ros-noetic-joystick-drivers ros-noetic-teleop-twist-keyboard
- $ source /opt/ros/noetic/setup.bash
- $ cd ~/catkin_ws
- $ source devel/setup.bash
- $ cd ~/catkin_ws/src
- $ git clone https://github.com/AS4SR/hector_quadrotor
+ sudo apt install ros-noetic-joystick-drivers ros-noetic-teleop-twist-keyboard
+ source /opt/ros/noetic/setup.bash
+ cd ~/catkin_ws
+ source devel/setup.bash
+ cd ~/catkin_ws/src
+ git clone https://github.com/AS4SR/hector_quadrotor
 
 You can try running catkin_make at this point, but I had to make the following changes to obselete code to get it to run:
 
@@ -222,7 +222,7 @@ You can try running catkin_make at this point, but I had to make the following c
 
 After these changes you should be able to run
 
- $ cd ~/catkin_ws && catkin_make
+ cd ~/catkin_ws && catkin_make
 
 If you can't... Well you might have to figure that out on your own. This is running with Qt version 5.12.8 and should definitely be run with Qt5.
 -->
@@ -231,12 +231,12 @@ This is running with Qt version 5.12.8 and should definitely be run with Qt5.
 
 == Install openvr_headset_ros: ==
 
- $ cd ~/catkin_ws/src
- $ git clone https://github.com/ConradKent/openvr_headset_ros
- $ cd ..
- $ source /opt/ros/noetic/setup.bash
- $ source devel/setup.bash
- $ catkin_make
+ cd ~/catkin_ws/src
+ git clone https://github.com/ConradKent/openvr_headset_ros
+ cd ..
+ source /opt/ros/noetic/setup.bash
+ source devel/setup.bash
+ catkin_make
 
 = Graphics card requirements: =
 
@@ -245,7 +245,7 @@ It is strongly recommended that you install the latest version of your video car
 Note that, as per https://github.com/ValveSoftware/SteamVR-for-Linux/blob/master/README.md , that the latest Vulkan drivers need to be installed for SteamVR to function properly.
 * NVidia cards may need to be the most up to date ppa driver. (These have Vulkan folded into them already?)
 * AMD drivers may need to have the mesa support (for vulkan drivers) installed under Ubuntu 20.04 to function correctly.
- * $ sudo apt install mesa-vulkan-drivers mesa-vulkan-drivers:i386
+ * <code>sudo apt install mesa-vulkan-drivers mesa-vulkan-drivers:i386</code>
 
 == Other things installed that may or may not help vs. hurt to have... ==
 
@@ -253,29 +253,29 @@ Note that, as per https://github.com/ValveSoftware/SteamVR-for-Linux/blob/master
 https://docs.ros.org/en/rolling/Installation/Ubuntu-Install-Debians.html<br/>
 https://github.com/ros-infrastructure/rep/blob/master/rep-2000.rst
 
- $ locale
+ locale
 
 NOTE: the output from this is something you should check against the rolling page above
 
- $ sudo apt install software-properties-common
- $ sudo add-apt-repository universe
+ sudo apt install software-properties-common
+ sudo add-apt-repository universe
 <!--
- $ sudo apt update
- $ sudo apt install curl gnupg2 lsb-release
- $ curl -s https://raw.githubusercontent.com/ros/rosdistro/master/ros.asc | sudo apt-key add -
- $ sudo sh -c 'echo "deb [arch=$(dpkg --print-architecture)] http://packages.ros.org/ros2/ubuntu $(lsb_release -cs) main" > /etc/apt/sources.list.d/ros2-latest.list'
+ sudo apt update
+ sudo apt install curl gnupg2 lsb-release
+ curl -s https://raw.githubusercontent.com/ros/rosdistro/master/ros.asc | sudo apt-key add -
+ sudo sh -c 'echo "deb [arch=$(dpkg --print-architecture)] http://packages.ros.org/ros2/ubuntu $(lsb_release -cs) main" > /etc/apt/sources.list.d/ros2-latest.list'
 -->
- $ sudo apt update && sudo apt install curl gnupg lsb-release
- $ sudo curl -sSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.key -o /usr/share/keyrings/ros-archive-keyring.gpg
- $ echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ros-archive-keyring.gpg] http://packages.ros.org/ros2/ubuntu $(source /etc/os-release && echo $UBUNTU_CODENAME) main" | sudo tee /etc/apt/sources.list.d/ros2.list > /dev/null
- $ sudo apt update
- $ sudo apt install ros-rolling-desktop
- $ sudo apt install ros-rolling-ros-base
+ sudo apt update && sudo apt install curl gnupg lsb-release
+ sudo curl -sSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.key -o /usr/share/keyrings/ros-archive-keyring.gpg
+ echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ros-archive-keyring.gpg] http://packages.ros.org/ros2/ubuntu $(source /etc/os-release && echo $UBUNTU_CODENAME) main" | sudo tee /etc/apt/sources.list.d/ros2.list > /dev/null
+ sudo apt update
+ sudo apt install ros-rolling-desktop
+ sudo apt install ros-rolling-ros-base
 
 === Installing pip (for python3) and argcomplete: ===
 
- $ sudo apt install -y python3-pip
- $ pip3 install -U argcomplete
+ sudo apt install -y python3-pip
+ pip3 install -U argcomplete
 
 
 
