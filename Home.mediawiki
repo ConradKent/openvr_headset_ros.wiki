@@ -244,8 +244,7 @@ It is strongly recommended that you install the latest version of your video car
 
 Note that, as per https://github.com/ValveSoftware/SteamVR-for-Linux/blob/master/README.md , that the latest Vulkan drivers need to be installed for SteamVR to function properly.
 * NVidia cards may need to be the most up to date ppa driver. (These have Vulkan folded into them already?)
-* AMD drivers may need to have the mesa support (for vulkan drivers) installed under Ubuntu 20.04 to function correctly.
- * <code>sudo apt install mesa-vulkan-drivers mesa-vulkan-drivers:i386</code>
+* AMD drivers may need to have the mesa support (for vulkan drivers) installed under Ubuntu 20.04 to function correctly: <code>sudo apt install mesa-vulkan-drivers mesa-vulkan-drivers:i386</code>
 
 == Other things installed that may or may not help vs. hurt to have... ==
 
