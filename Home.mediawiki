@@ -107,14 +107,13 @@ From source:
  $ make
  $ sudo make install
 
-(this should install OpenVR API version 1.14.15 dated Sept 18 2020, see [https://github.com/ValveSoftware/openvr/releases link]) </br>
-(this installs: </br>
-/usr/local/lib/libopenvr_api.a </br>  
-/usr/local/include/openvr/openvr_driver.h </br>  
-/usr/local/include/openvr/openvr_capi.h </br>
-/usr/local/include/openvr/openvr.h </br>
-/usr/local/share/pkgconfig/openvr.pc </br>
-)
+* This should install OpenVR API version 1.14.15 dated Sept 18 2020, see [https://github.com/ValveSoftware/openvr/releases link])
+* This installs:
+** /usr/local/lib/libopenvr_api.a
+** /usr/local/include/openvr/openvr_driver.h  
+** /usr/local/include/openvr/openvr_capi.h
+** /usr/local/include/openvr/openvr.h
+** /usr/local/share/pkgconfig/openvr.pc
 
 <!-- From source (newer, currently broken, attempt not recommended...):
 
