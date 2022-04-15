@@ -233,10 +233,13 @@ This is running with Qt version 5.12.8 and should definitely be run with Qt5.
 
  cd ~/catkin_ws/src
  git clone https://github.com/ConradKent/openvr_headset_ros
+ git switch devel-cm
  cd ..
  source /opt/ros/noetic/setup.bash
  source devel/setup.bash
  catkin_make
+
+Note that the devel-cm branch of the openvr_headset_ros codeset, not the master branch, should be used currently.
 
 = Graphics card requirements: =
 
